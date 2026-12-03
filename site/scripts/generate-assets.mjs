@@ -32,7 +32,7 @@ const ogSvg = `
   <text x="80" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#f8fafc">и снижение цены заявки</text>
   <rect x="80" y="492" width="820" height="1" fill="#ffffff" fill-opacity="0.12"/>
   <text x="80" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="500" fill="#cbd5e1">11 лет опыта · 35+ проектов · сертификаты Яндекса</text>
-  <text x="80" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#64748b">a-kurtuchkin.github.io</text>
+  <text x="80" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#64748b">a-kurtuchkin.ru</text>
 </svg>`;
 
 const faviconSvg = `

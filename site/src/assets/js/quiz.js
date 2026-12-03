@@ -15,10 +15,24 @@ if (quiz) {
   const successTitle = quiz.querySelector('[data-quiz-success-title]');
   const successText = quiz.querySelector('[data-quiz-success-text]');
   const submitButton = quiz.querySelector('[data-quiz-submit]');
+  const clientIdInput = form.querySelector('[name="clientId"]');
+  const yclidInput = form.querySelector('[name="yclid"]');
+  const yclidCapturedAtInput = form.querySelector('[name="yclidCapturedAt"]');
   const formOpenedAt = Date.now();
   let currentStep = 0;
 
   const getChecked = (step) => step.querySelector('input[type="radio"]:checked');
+
+  const getAttribution = () => {
+    const allowed = typeof window.getCookieConsent === 'function'
+      && window.getCookieConsent() === 'accepted';
+
+    return {
+      clientId: allowed ? clientIdInput.value : '',
+      yclid: allowed ? yclidInput.value : '',
+      yclidCapturedAt: allowed ? yclidCapturedAtInput.value : ''
+    };
+  };
 
   const setStatus = (state, message) => {
     if (!statusNode) return;
@@ -280,6 +294,7 @@ if (quiz) {
     submitButton.textContent = 'Отправляю...';
     setStatus('info', 'Отправляю бриф...');
 
+    const attribution = getAttribution();
     const payload = {
       type: 'quiz',
       name: form.querySelector('[name="name"]').value.trim(),
@@ -291,8 +306,12 @@ if (quiz) {
         situation: getAnswer('quiz-situation', 'quiz-situation-other'),
         goal: getAnswer('quiz-goal')
       },
+      clientId: attribution.clientId,
+      yclid: attribution.yclid,
+      yclidCapturedAt: attribution.yclidCapturedAt,
       consent: true,
       consentAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
       page: window.location.href,
       honeypot: ''
     };

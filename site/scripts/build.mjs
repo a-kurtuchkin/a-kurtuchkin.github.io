@@ -10,7 +10,7 @@ const distDir = path.join(siteDir, 'dist');
 await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 
-for (const file of ['index.html', '404.html', 'privacy.html', 'sitemap.xml', 'robots.txt']) {
+for (const file of ['index.html', '404.html', 'privacy.html', 'sitemap.xml', 'robots.txt', 'CNAME']) {
   await cp(path.join(srcDir, file), path.join(distDir, file));
 }
 

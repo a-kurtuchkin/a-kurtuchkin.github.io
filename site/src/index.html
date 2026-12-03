@@ -7,7 +7,7 @@
     <meta name="description" content="Настройка и ведение Яндекс Директа для медицины, e-commerce, образования, туризма и B2B. 11 лет опыта, 35+ проектов, сквозная аналитика.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Андрей Куртучкин">
-    <link rel="canonical" href="https://a-kurtuchkin.github.io/">
+    <link rel="canonical" href="https://a-kurtuchkin.ru/">
     <meta name="theme-color" content="#0B1220">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
@@ -16,9 +16,9 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="Андрей Куртучкин — директолог | Яндекс Директ с 2015 года">
     <meta property="og:description" content="Настройка и ведение Яндекс Директа. 11 лет опыта, 35+ проектов, сквозная аналитика.">
-    <meta property="og:url" content="https://a-kurtuchkin.github.io/">
+    <meta property="og:url" content="https://a-kurtuchkin.ru/">
     <meta property="og:site_name" content="Андрей Куртучкин">
-    <meta property="og:image" content="https://a-kurtuchkin.github.io/assets/images/og-image.jpg">
+    <meta property="og:image" content="https://a-kurtuchkin.ru/assets/images/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Андрей Куртучкин — директолог | Яндекс Директ">
     <meta name="twitter:description" content="Настройка и ведение Яндекс Директа. 11 лет опыта, 35+ проектов.">
-    <meta name="twitter:image" content="https://a-kurtuchkin.github.io/assets/images/og-image.jpg">
+    <meta name="twitter:image" content="https://a-kurtuchkin.ru/assets/images/og-image.jpg">
     <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -36,17 +36,17 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://a-kurtuchkin.github.io/#website",
-            "url": "https://a-kurtuchkin.github.io/",
+            "@id": "https://a-kurtuchkin.ru/#website",
+            "url": "https://a-kurtuchkin.ru/",
             "name": "Андрей Куртучкин — директолог",
             "inLanguage": "ru-RU"
           },
           {
             "@type": "Person",
-            "@id": "https://a-kurtuchkin.github.io/#person",
+            "@id": "https://a-kurtuchkin.ru/#person",
             "name": "Андрей Куртучкин",
             "jobTitle": "Директолог, специалист по Яндекс Директу",
-            "url": "https://a-kurtuchkin.github.io/",
+            "url": "https://a-kurtuchkin.ru/",
             "sameAs": [
               "https://t.me/a_kurtuchkin",
               "https://max.ru/u/f9LHodD0cOIEPIuUcSriDRRib1yOcSnTSwnjQVsrLjkib_DOxlYIQyw3bms",
@@ -64,10 +64,10 @@
           },
           {
             "@type": "ProfessionalService",
-            "@id": "https://a-kurtuchkin.github.io/#service",
+            "@id": "https://a-kurtuchkin.ru/#service",
             "name": "Настройка и ведение Яндекс Директа",
-            "url": "https://a-kurtuchkin.github.io/",
-            "provider": { "@id": "https://a-kurtuchkin.github.io/#person" },
+            "url": "https://a-kurtuchkin.ru/",
+            "provider": { "@id": "https://a-kurtuchkin.ru/#person" },
             "areaServed": { "@type": "Country", "name": "Россия" },
             "serviceType": [
               "Настройка Яндекс Директа",
@@ -532,7 +532,7 @@
         </div>
       </section>
 
-      <section id="quiz" class="border-b border-border bg-surface">
+      <section id="quiz" class="border-b border-border bg-surface" data-quiz-section>
         <div class="container-page py-20">
           <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
@@ -708,6 +708,9 @@
                     <label for="quiz-company">Компания</label>
                     <input id="quiz-company" name="honeypot" type="text" tabindex="-1" autocomplete="off">
                   </div>
+                  <input name="clientId" type="hidden" value="">
+                  <input name="yclid" type="hidden" value="">
+                  <input name="yclidCapturedAt" type="hidden" value="">
                   <label class="mt-5 flex items-start gap-3 text-sm leading-relaxed text-muted">
                     <input class="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-brand focus:ring-brand" name="consent" type="checkbox" required aria-describedby="quiz-consent-error">
                     <span>
@@ -820,7 +823,7 @@
               <p class="section-label-light">Контакты</p>
               <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Обсудим проект</h2>
               <p class="mt-4 max-w-xl text-white/70">
-                Напишите в Telegram, MAX или оставьте заявку — вернусь с вопросами и следующим шагом.
+                Напишите в Telegram, MAX или позвоните — вернусь с вопросами и следующим шагом.
               </p>
               <p class="mt-8 rounded-card border border-white/10 bg-white/5 p-5 text-sm leading-relaxed text-white/60">
                 Работаю только с легальным белым бизнесом — не беру в работу серые ниши, казино,
@@ -854,17 +857,17 @@
                 </span>
                 <span class="text-white/30 transition group-hover:text-white" aria-hidden="true">→</span>
               </a>
-              <a class="group flex items-center justify-between gap-4 rounded-xl px-4 py-4 transition hover:bg-white/5" href="mailto:kurtuchkinandrey@gmail.com">
+              <a class="group flex items-center justify-between gap-4 rounded-xl px-4 py-4 transition hover:bg-white/5" href="mailto:a.kurtuchkin@yandex.ru">
                 <span class="min-w-0">
                   <span class="block text-xs font-medium uppercase tracking-wider text-white/60">Email</span>
-                  <span class="mt-1 block break-all font-semibold">kurtuchkinandrey@gmail.com</span>
+                  <span class="mt-1 block break-all font-semibold">a.kurtuchkin@yandex.ru</span>
                 </span>
                 <span class="text-white/30 transition group-hover:text-white" aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
-          <div class="mt-10 rounded-card bg-surface p-6 text-ink sm:p-8">
+          <div data-lead-form-card class="mt-10 rounded-card bg-surface p-6 text-ink sm:p-8">
             <h3 class="text-xl font-bold">Заказать бесплатный экспресс-аудит</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">
               Оставьте контакт — свяжусь, задам вопросы и предложу следующий шаг.
@@ -891,6 +894,9 @@
 
               <input name="service" type="hidden" value="">
               <input name="niche" type="hidden" value="">
+              <input name="clientId" type="hidden" value="">
+              <input name="yclid" type="hidden" value="">
+              <input name="yclidCapturedAt" type="hidden" value="">
               <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                 <label for="lead-company">Компания</label>
                 <input id="lead-company" name="honeypot" type="text" tabindex="-1" autocomplete="off">
@@ -910,6 +916,18 @@
                 <p class="min-h-5 text-sm text-muted" data-form-status role="status" aria-live="polite"></p>
               </div>
             </form>
+          </div>
+
+          <div data-forms-disabled="lead" class="mt-10 rounded-card border border-white/10 bg-white/5 p-6 sm:p-8" hidden>
+            <p class="text-lg font-bold">Онлайн-форма временно недоступна</p>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-white/60">
+              Напишите в Telegram, MAX или позвоните — отвечу лично и обсудим проект.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn btn-telegram" href="https://t.me/a_kurtuchkin" target="_blank" rel="noopener">Telegram</a>
+              <a class="btn bg-white text-dark hover:bg-white/90" href="https://max.ru/u/f9LHodD0cOIEPIuUcSriDRRib1yOcSnTSwnjQVsrLjkib_DOxlYIQyw3bms" target="_blank" rel="noopener">MAX</a>
+              <a class="btn btn-dark-outline" href="tel:+79610853877">+7 (961) 085-38-77</a>
+            </div>
           </div>
         </div>
       </section>
@@ -947,7 +965,7 @@
             <li><a class="transition hover:text-ink" href="https://t.me/a_kurtuchkin" target="_blank" rel="noopener">Telegram</a></li>
             <li><a class="transition hover:text-ink" href="https://max.ru/u/f9LHodD0cOIEPIuUcSriDRRib1yOcSnTSwnjQVsrLjkib_DOxlYIQyw3bms" target="_blank" rel="noopener">MAX</a></li>
             <li><a class="transition hover:text-ink" href="tel:+79610853877">+7 (961) 085-38-77</a></li>
-            <li><a class="break-all transition hover:text-ink" href="mailto:kurtuchkinandrey@gmail.com">kurtuchkinandrey@gmail.com</a></li>
+            <li><a class="break-all transition hover:text-ink" href="mailto:a.kurtuchkin@yandex.ru">a.kurtuchkin@yandex.ru</a></li>
           </ul>
         </div>
       </div>

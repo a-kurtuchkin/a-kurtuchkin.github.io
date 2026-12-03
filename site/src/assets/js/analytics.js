@@ -1,9 +1,57 @@
 const metrikaId = window.METRIKA_ID || 114823107;
+const yclidTtl = 21 * 24 * 60 * 60 * 1000;
 
 const hasAnalyticsConsent = () => (
   typeof window.getCookieConsent === 'function'
   && window.getCookieConsent() === 'accepted'
 );
+
+const setAttributionField = (name, value) => {
+  document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+    input.value = value || '';
+  });
+};
+
+const captureYclid = () => {
+  const urlYclid = new URLSearchParams(window.location.search).get('yclid');
+  let stored = null;
+
+  if (urlYclid) {
+    stored = { value: urlYclid, capturedAt: new Date().toISOString() };
+
+    try {
+      localStorage.setItem('yclid_data', JSON.stringify(stored));
+    } catch {
+      stored = { value: urlYclid, capturedAt: new Date().toISOString() };
+    }
+  } else {
+    try {
+      stored = JSON.parse(localStorage.getItem('yclid_data') || 'null');
+    } catch {
+      stored = null;
+    }
+  }
+
+  if (!stored?.value || !stored?.capturedAt) return;
+
+  if (Date.now() - new Date(stored.capturedAt).getTime() > yclidTtl) {
+    try {
+      localStorage.removeItem('yclid_data');
+    } catch {}
+    return;
+  }
+
+  setAttributionField('yclid', stored.value);
+  setAttributionField('yclidCapturedAt', stored.capturedAt);
+};
+
+const captureClientId = () => {
+  if (!hasAnalyticsConsent() || typeof window.ym !== 'function') return;
+
+  window.ym(metrikaId, 'getClientID', (clientId) => {
+    setAttributionField('clientId', clientId);
+  });
+};
 
 const reachGoal = (name, params) => {
   if (!hasAnalyticsConsent() || typeof window.ym !== 'function') return;
@@ -35,6 +83,8 @@ window.loadMetrika = () => {
     accurateTrackBounce: true,
     webvisor: true
   });
+
+  captureClientId();
 };
 
 window.trackSpam = (reason) => {
@@ -44,7 +94,10 @@ window.trackSpam = (reason) => {
 window.addEventListener('consent:change', (event) => {
   if (event.detail?.value === 'accepted') {
     window.loadMetrika();
+    return;
   }
+
+  setAttributionField('clientId', '');
 });
 
 window.addEventListener('lead:success', (event) => {
@@ -82,6 +135,8 @@ document.addEventListener('click', (event) => {
     reachGoal('max_click');
   }
 });
+
+captureYclid();
 
 if (hasAnalyticsConsent()) {
   window.loadMetrika();

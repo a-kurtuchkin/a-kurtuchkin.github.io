@@ -1,7 +1,16 @@
 const currentYear = new Date().getFullYear();
+const formsEnabled = window.FORMS_ENABLED !== false;
 
 document.querySelectorAll('[data-current-year]').forEach((node) => {
   node.textContent = String(currentYear);
+});
+
+document.querySelectorAll('[data-lead-form-card], [data-quiz-section]').forEach((node) => {
+  node.hidden = !formsEnabled;
+});
+
+document.querySelectorAll('[data-forms-disabled]').forEach((node) => {
+  node.hidden = formsEnabled;
 });
 
 const header = document.querySelector('[data-header]');

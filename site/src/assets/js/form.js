@@ -8,6 +8,9 @@ if (leadForm) {
   const honeypotInput = leadForm.querySelector('[name="honeypot"]');
   const serviceInput = leadForm.querySelector('[name="service"]');
   const nicheInput = leadForm.querySelector('[name="niche"]');
+  const clientIdInput = leadForm.querySelector('[name="clientId"]');
+  const yclidInput = leadForm.querySelector('[name="yclid"]');
+  const yclidCapturedAtInput = leadForm.querySelector('[name="yclidCapturedAt"]');
   const submitButton = leadForm.querySelector('button[type="submit"]');
   const statusNode = leadForm.querySelector('[data-form-status]');
   const formOpenedAt = Date.now();
@@ -26,6 +29,17 @@ if (leadForm) {
     b2b: 'B2B, производство и оборудование',
     ecom: 'E-commerce',
     services: 'Услуги'
+  };
+
+  const getAttribution = () => {
+    const allowed = typeof window.getCookieConsent === 'function'
+      && window.getCookieConsent() === 'accepted';
+
+    return {
+      clientId: allowed ? clientIdInput.value : '',
+      yclid: allowed ? yclidInput.value : '',
+      yclidCapturedAt: allowed ? yclidCapturedAtInput.value : ''
+    };
   };
 
   const setStatus = (state, message) => {
@@ -157,6 +171,7 @@ if (leadForm) {
     submitButton.textContent = 'Отправляю...';
     setStatus('info', 'Отправляю заявку...');
 
+    const attribution = getAttribution();
     const payload = {
       type: 'callback',
       name: nameInput.value.trim(),
@@ -164,8 +179,12 @@ if (leadForm) {
       website: websiteInput.value.trim(),
       service: serviceInput.value,
       niche: nicheInput.value,
+      clientId: attribution.clientId,
+      yclid: attribution.yclid,
+      yclidCapturedAt: attribution.yclidCapturedAt,
       consent: true,
       consentAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
       page: window.location.href,
       honeypot: ''
     };
@@ -175,6 +194,9 @@ if (leadForm) {
       leadForm.reset();
       serviceInput.value = '';
       nicheInput.value = '';
+      clientIdInput.value = attribution.clientId;
+      yclidInput.value = attribution.yclid;
+      yclidCapturedAtInput.value = attribution.yclidCapturedAt;
       setStatus('success', 'Заявка отправлена. Свяжусь с вами.');
     } catch {
       setStatus('error', 'Не удалось отправить заявку. Напишите в Telegram @a_kurtuchkin.');
