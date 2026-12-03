@@ -1,0 +1,24 @@
+# Зависимости и сборка
+node_modules/
+site/dist/
+
+# Служебные файлы ОС и логи
+.DS_Store
+Thumbs.db
+*.log
+
+# Локальные переменные окружения
+.env
+.env.*
+!.env.example
+
+# Backend и инструкции остаются локально
+backend/
+
+# Внутренние документы: не публиковать в открытом репозитории
+docs/plan
+docs/projects.md
+docs/content
+docs/checklist.md
+docs/
+README.md
