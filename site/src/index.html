@@ -934,8 +934,8 @@
     </main>
 
     <footer class="border-t border-border bg-surface">
-      <div class="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr]">
-        <div>
+      <div class="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
+        <div class="md:col-span-2 lg:col-span-1">
           <a class="flex items-center gap-2.5 font-bold tracking-tight" href="#top">
             <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-dark text-xs font-bold text-white">АК</span>
             <span>Андрей Куртучкин</span>
@@ -948,14 +948,24 @@
           </p>
         </div>
 
-        <nav aria-label="Навигация в футере">
-          <p class="text-sm font-semibold text-ink">Навигация</p>
+        <nav aria-label="Навигация для клиентов">
+          <p class="text-sm font-semibold text-ink">Клиентам</p>
           <ul class="mt-4 space-y-3 text-sm text-muted">
             <li><a class="transition hover:text-ink" href="#projects">Экспертиза</a></li>
             <li><a class="transition hover:text-ink" href="#services">Услуги</a></li>
             <li><a class="transition hover:text-ink" href="#process">Процесс</a></li>
             <li><a class="transition hover:text-ink" href="#about">Обо мне</a></li>
-            <li><a class="transition hover:text-ink" href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Навигация для партнёров">
+          <p class="text-sm font-semibold text-ink">Партнёрам</p>
+          <ul class="mt-4 space-y-3 text-sm text-muted">
+            <li><a class="transition hover:text-ink" href="partners.html">Партнёрская программа</a></li>
+            <li><a class="transition hover:text-ink" href="partners.html#audience">Кому подходит</a></li>
+            <li><a class="transition hover:text-ink" href="partners.html#how">Как работает</a></li>
+            <li><a class="transition hover:text-ink" href="partners.html#formats">Форматы и условия</a></li>
+            <li><a class="transition hover:text-ink" href="partners.html#trust">Почему я</a></li>
           </ul>
         </nav>
 
