@@ -216,7 +216,7 @@
             Работаю с медициной, e-commerce, образованием, недвижимостью, туризмом, B2B и услугами.
           </p>
 
-          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div id="expertise-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article class="card card-hover flex h-full flex-col">
               <h3 class="text-xl font-bold">Доставка еды и HoReCa</h3>
               <p class="mt-3 text-sm leading-relaxed text-muted">
@@ -269,7 +269,7 @@
               </div>
             </article>
 
-            <article class="card card-hover flex h-full flex-col">
+            <article class="card card-hover hidden h-full flex-col sm:flex" data-expertise-more>
               <h3 class="text-xl font-bold">B2B, производство, оборудование</h3>
               <p class="mt-3 text-sm leading-relaxed text-muted">
                 Оптовые покупатели, корпоративные клиенты и отсечение нецелевого трафика.
@@ -282,7 +282,7 @@
               </div>
             </article>
 
-            <article class="card card-hover flex h-full flex-col">
+            <article class="card card-hover hidden h-full flex-col sm:flex" data-expertise-more>
               <h3 class="text-xl font-bold">E-commerce</h3>
               <p class="mt-3 text-sm leading-relaxed text-muted">
                 Товарные кампании, фиды, ретаргетинг и контроль стоимости заказа.
@@ -295,7 +295,7 @@
               </div>
             </article>
 
-            <article class="card card-hover flex h-full flex-col">
+            <article class="card card-hover hidden h-full flex-col sm:flex" data-expertise-more>
               <h3 class="text-xl font-bold">Услуги</h3>
               <p class="mt-3 text-sm leading-relaxed text-muted">
                 Локальный спрос, заявки и звонки, работа с сезонностью.
@@ -308,7 +308,7 @@
               </div>
             </article>
 
-            <article class="card card-hover flex h-full flex-col lg:col-span-2">
+            <article class="card card-hover hidden h-full flex-col sm:flex lg:col-span-2" data-expertise-more>
               <h3 class="text-xl font-bold">Другие ниши</h3>
               <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                 Работаю с любыми легальными нишами. Если вашей тематики нет в списке, расскажите о задаче — предложу формат сотрудничества.
@@ -321,6 +321,10 @@
               </div>
             </article>
           </div>
+
+          <button type="button" data-expertise-toggle class="btn btn-secondary mt-6 w-full sm:hidden" aria-expanded="false" aria-controls="expertise-grid">
+            Показать все ниши
+          </button>
 
           <div class="mt-8 flex flex-col gap-3 rounded-card border border-border bg-bg p-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
             <p><span class="font-semibold text-ink">Проекты под NDA.</span> Публично не размещаю, но на созвоне смогу показать материалы в рамках, разрешённых соглашением.</p>

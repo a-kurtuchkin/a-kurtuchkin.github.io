@@ -13,6 +13,24 @@ document.querySelectorAll('[data-forms-disabled]').forEach((node) => {
   node.hidden = formsEnabled;
 });
 
+const expertiseToggle = document.querySelector('[data-expertise-toggle]');
+const expertiseMore = [...document.querySelectorAll('[data-expertise-more]')];
+
+if (expertiseToggle && expertiseMore.length > 0) {
+  expertiseToggle.addEventListener('click', () => {
+    const expanded = expertiseToggle.getAttribute('aria-expanded') === 'true';
+    const nextExpanded = !expanded;
+
+    expertiseToggle.setAttribute('aria-expanded', String(nextExpanded));
+    expertiseToggle.textContent = nextExpanded ? 'Свернуть ниши' : 'Показать все ниши';
+
+    expertiseMore.forEach((card) => {
+      card.classList.toggle('hidden', !nextExpanded);
+      card.classList.toggle('flex', nextExpanded);
+    });
+  });
+}
+
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
