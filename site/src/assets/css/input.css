@@ -36,6 +36,7 @@
   --color-success: #16a34a;
   --color-dark: #0b1220;
   --color-telegram: #229ed9;
+  --header-height: 61px;
   --radius-card: 1.25rem;
   --shadow-card: 0 18px 40px -24px rgb(15 23 42 / 0.25);
   --shadow-card-hover: 0 24px 50px -24px rgb(15 23 42 / 0.35);
@@ -82,6 +83,11 @@ p {
   background-size: 56px 56px;
   -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
   mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+}
+
+.hero-viewport {
+  min-height: clamp(680px, calc(100vh - var(--header-height)), 980px);
+  min-height: clamp(680px, calc(100svh - var(--header-height)), 980px);
 }
 
 @layer components {
