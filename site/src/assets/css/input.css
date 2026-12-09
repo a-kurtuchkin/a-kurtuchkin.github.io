@@ -26,7 +26,7 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --color-ink: #0f172a;
-  --color-muted: #64748b;
+  --color-muted: #526173;
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
   --color-border: #e2e8f0;
@@ -36,7 +36,9 @@
   --color-success: #16a34a;
   --color-dark: #0b1220;
   --color-telegram: #229ed9;
-  --header-height: 61px;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --header-height: 62px;
   --radius-card: 1.25rem;
   --shadow-card: 0 18px 40px -24px rgb(15 23 42 / 0.25);
   --shadow-card-hover: 0 24px 50px -24px rgb(15 23 42 / 0.35);
